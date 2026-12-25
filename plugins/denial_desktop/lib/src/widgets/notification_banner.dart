@@ -43,6 +43,7 @@ import 'package:denial_flutter_sdk/rendering.dart'
 
 import 'shade/shade_backdrop_scene.dart';
 import '../state/phone_desk.dart';
+import '../features/default_shell/panel_composition.dart';
 
 part 'notification_card.dart';
 part 'notification_reveal.dart';
@@ -164,7 +165,7 @@ class NotificationBannerLayer extends ConsumerWidget {
   }
 }
 
-class NotificationBannerView extends StatefulWidget {
+class NotificationBannerView extends ConsumerStatefulWidget {
   const NotificationBannerView({
     required this.notifications,
     super.key,
@@ -189,10 +190,10 @@ class NotificationBannerView extends StatefulWidget {
   final bool Function(int notificationId, String actionKey)? onAction;
 
   @override
-  State<NotificationBannerView> createState() => _NotificationBannerViewState();
+  ConsumerState<NotificationBannerView> createState() => _NotificationBannerViewState();
 }
 
-class _NotificationBannerViewState extends State<NotificationBannerView> {
+class _NotificationBannerViewState extends ConsumerState<NotificationBannerView> {
   static const int _maxPresentedNotifications =
       DesktopNotificationsState.maxVisibleBanners * 2;
 
@@ -221,6 +222,13 @@ class _NotificationBannerViewState extends State<NotificationBannerView> {
 
   @override
   Widget build(BuildContext context) {
+    final banner = ref.watch(notificationBannerProvider);
+    if (banner != null) {
+      final custom = banner.build(context, _displayed.first.notification);
+      if (custom != null) {
+        return IgnorePointer(child: custom);
+      }
+    }
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : Motion.notificationBanner;

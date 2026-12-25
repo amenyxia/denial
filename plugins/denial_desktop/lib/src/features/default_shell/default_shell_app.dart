@@ -51,6 +51,12 @@ class DenialShellApp extends StatelessWidget {
     this.desktopPetHolds,
     this.desktopPetShadows,
     this.desktopWindowFrame,
+    this.lockClockFace,
+    this.islandContent = const [],
+    this.unlockAnimation,
+    this.fingerprintMark,
+    this.musicVisualizer,
+    this.notificationBanner,
     super.key,
   });
 
@@ -69,6 +75,24 @@ class DenialShellApp extends StatelessWidget {
   final ShellPetShadows? desktopPetShadows;
   final ShellWindowFrame? desktopWindowFrame;
 
+  /// Replaces the lock screen clock face. Without one, the stock clock draws.
+  final ShellLockClockFace? lockClockFace;
+
+  /// Extends or replaces the dynamic island content. Empty leaves stock content.
+  final List<ShellIslandContent> islandContent;
+
+  /// Customizes the unlock animation path and timing. Without one, stock animation.
+  final ShellUnlockAnimation? unlockAnimation;
+
+  /// Replaces the fingerprint mark appearance. Without one, stock mark draws.
+  final ShellFingerprintMark? fingerprintMark;
+
+  /// Replaces the music visualizer style. Without one, stock visualizer draws.
+  final ShellMusicVisualizer? musicVisualizer;
+
+  /// Replaces the notification banner style. Without one, stock banner draws.
+  final ShellNotificationBanner? notificationBanner;
+
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
@@ -84,6 +108,12 @@ class DenialShellApp extends StatelessWidget {
         desktopPetHoldsProvider.overrideWithValue(desktopPetHolds),
         desktopPetShadowsProvider.overrideWithValue(desktopPetShadows),
         pluginWindowFrameProvider.overrideWithValue(desktopWindowFrame),
+        lockClockFaceProvider.overrideWithValue(lockClockFace),
+        islandContentProvider.overrideWithValue(islandContent),
+        unlockAnimationProvider.overrideWithValue(unlockAnimation),
+        fingerprintMarkProvider.overrideWithValue(fingerprintMark),
+        musicVisualizerProvider.overrideWithValue(musicVisualizer),
+        notificationBannerProvider.overrideWithValue(notificationBanner),
       ],
       child: DenialShell(
         settingsPages: settingsPages,

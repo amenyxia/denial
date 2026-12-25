@@ -3,6 +3,12 @@ import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:denial_flutter_sdk/dashboard.dart';
 import 'package:denial_flutter_sdk/launcher.dart';
 import 'package:denial_flutter_sdk/lock_screen.dart';
+import 'package:denial_flutter_sdk/lock_clock.dart';
+import 'package:denial_flutter_sdk/island.dart';
+import 'package:denial_flutter_sdk/unlock_animation.dart';
+import 'package:denial_flutter_sdk/fingerprint_mark.dart';
+import 'package:denial_flutter_sdk/music_visualizer.dart';
+import 'package:denial_flutter_sdk/notification_banner.dart';
 import 'package:denial_flutter_sdk/pets.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/status_bar.dart';
@@ -61,3 +67,21 @@ final desktopWindowFrameProvider = Provider<ShellWindowFrame?>((ref) {
   );
   return builtIn ? const BuiltInWindowFrame() : null;
 });
+
+/// Optional lock clock face plugin selected by the compiled application.
+final lockClockFaceProvider = Provider<ShellLockClockFace?>((ref) => null);
+
+/// Island content contributions selected by the compiled application.
+final islandContentProvider = Provider<List<ShellIslandContent>>((ref) => const []);
+
+/// Optional unlock animation plugin selected by the compiled application.
+final unlockAnimationProvider = Provider<ShellUnlockAnimation?>((ref) => null);
+
+/// Optional fingerprint mark plugin selected by the compiled application.
+final fingerprintMarkProvider = Provider<ShellFingerprintMark?>((ref) => null);
+
+/// Optional music visualizer plugin selected by the compiled application.
+final musicVisualizerProvider = Provider<ShellMusicVisualizer?>((ref) => null);
+
+/// Optional notification banner plugin selected by the compiled application.
+final notificationBannerProvider = Provider<ShellNotificationBanner?>((ref) => null);

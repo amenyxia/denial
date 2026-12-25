@@ -6,6 +6,8 @@ import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/tokens.dart';
 import 'package:denial_flutter_sdk/motion.dart';
 
+import '../features/default_shell/panel_composition.dart';
+
 const double _markOuterRadius = 46.25;
 const double _markStroke = 8.0;
 const double _scanningScale = 1.35;
@@ -93,6 +95,13 @@ class _FingerprintMarkState extends ConsumerState<FingerprintMark>
 
   @override
   Widget build(BuildContext context) {
+    final mark = ref.watch(fingerprintMarkProvider);
+    if (mark != null) {
+      final custom = mark.build(context);
+      if (custom != null) {
+        return IgnorePointer(child: custom);
+      }
+    }
     ref.listen<AuthenticationState>(authenticationProvider, (previous, next) {
       if (previous == null || _shown(previous) != _shown(next)) {
         _animate(_present, _shown(next));

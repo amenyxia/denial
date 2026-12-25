@@ -17,6 +17,12 @@ import 'package:denial_flutter_sdk/plugin_settings.dart';
 import 'package:denial_flutter_sdk/status_bar.dart';
 import 'package:denial_flutter_sdk/window_frames.dart';
 import 'package:denial_flutter_sdk/window_rules.dart';
+import 'package:denial_flutter_sdk/lock_clock.dart';
+import 'package:denial_flutter_sdk/island.dart';
+import 'package:denial_flutter_sdk/unlock_animation.dart';
+import 'package:denial_flutter_sdk/fingerprint_mark.dart';
+import 'package:denial_flutter_sdk/music_visualizer.dart';
+import 'package:denial_flutter_sdk/notification_banner.dart';
 import 'package:denial_sdk/composition.dart';
 import 'package:flutter/widgets.dart';
 
@@ -38,6 +44,12 @@ class ReferenceDesktop implements ShellApplication {
     this.petHolds,
     this.petShadows,
     this.windowFrame,
+    this.lockClockFace,
+    this.islandContent = const [],
+    this.unlockAnimation,
+    this.fingerprintMark,
+    this.musicVisualizer,
+    this.notificationBanner,
   });
   final List<ShellSurface> surfaces;
   final List<ShellWorkArea> workAreas;
@@ -61,6 +73,24 @@ class ReferenceDesktop implements ShellApplication {
   /// What draws the frame of decorated windows. Without one, the desktop
   /// draws its own border.
   final ShellWindowFrame? windowFrame;
+
+  /// Replaces the lock screen clock face. Without one, the stock clock draws.
+  final ShellLockClockFace? lockClockFace;
+
+  /// Extends or replaces the dynamic island content. Empty leaves stock content.
+  final List<ShellIslandContent> islandContent;
+
+  /// Customizes the unlock animation path and timing. Without one, stock animation.
+  final ShellUnlockAnimation? unlockAnimation;
+
+  /// Replaces the fingerprint mark appearance. Without one, stock mark draws.
+  final ShellFingerprintMark? fingerprintMark;
+
+  /// Replaces the music visualizer style. Without one, stock visualizer draws.
+  final ShellMusicVisualizer? musicVisualizer;
+
+  /// Replaces the notification banner style. Without one, stock banner draws.
+  final ShellNotificationBanner? notificationBanner;
 
   @override
   Widget createShell() {
@@ -90,6 +120,12 @@ class ReferenceDesktop implements ShellApplication {
       desktopPetHolds: petHolds,
       desktopPetShadows: petShadows,
       desktopWindowFrame: windowFrame,
+      lockClockFace: lockClockFace,
+      islandContent: islandContent,
+      unlockAnimation: unlockAnimation,
+      fingerprintMark: fingerprintMark,
+      musicVisualizer: musicVisualizer,
+      notificationBanner: notificationBanner,
     );
   }
 }

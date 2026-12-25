@@ -836,6 +836,13 @@ class _LiveLockClockBlock extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final face = ref.watch(lockClockFaceProvider);
+    if (face != null) {
+      final custom = face.build(context, ref.watch(clockProvider).value ?? DateTime.now());
+      if (custom != null) {
+        return IgnorePointer(child: custom);
+      }
+    }
     final needsClock =
         parts.contains(HomeClockPart.time) ||
         parts.contains(HomeClockPart.date);
